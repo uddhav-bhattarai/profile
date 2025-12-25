@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap');
+
+:root {
+  /* Tech Obsidian & Cyber Gold Palette */
+  --obsidian: #08080a;
+  --obsidian-surface: #121216;
+  --platinum: #e1e1e6;
+  --cyber-gold: #FFD700;
+  --gold-glow: rgba(255, 215, 0, 0.15);
+  --onyx: #1a1a1f;
+  
+  --muted-text: rgba(225, 225, 230, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  
+  /* Technical Hierarchy */
+  --font-main: 'Outfit', sans-serif; 
+  --font-mono: 'JetBrains Mono', monospace;    
+  
+  /* Precision Transitions */
+  --transition-liquid: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Layout */
+  --container-width: 1200px;
+  --section-padding: clamp(8rem, 15vh, 14rem);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--obsidian);
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--obsidian);
+  color: var(--platinum);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+  letter-spacing: -0.01em;
+}
+
+/* Cybernetic Texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(20, 20, 25, 0.8), var(--obsidian)),
+    url("https://www.transparenttextures.com/patterns/60-lines.png");
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: -1;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-main);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-weight: 400;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-fast);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* Utility Classes */
+.structural-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 5vw, 4rem);
+}
+
+.gold-text {
+  color: var(--cyber-gold);
+}
+
+.glass-morphism {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.2);
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: var(--transition-liquid);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Engineering Button */
+.btn-master {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 1.1rem 2.8rem;
+  background: transparent;
+  color: var(--cyber-gold);
+  border: 1px solid var(--cyber-gold);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.8rem;
+  overflow: hidden;
+  transition: var(--transition-liquid);
+  cursor: pointer;
+}
+
+.btn-master::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cyber-gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+
+.btn-master:hover {
+  color: var(--obsidian);
+  box-shadow: 0 0 20px var(--gold-glow);
+}
+
+.btn-master:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+section {
+  padding: var(--section-padding) 0;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--cyber-gold);
+  margin-bottom: 2rem;
+  display: block;
+}
+
+.master-title {
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  margin-bottom: 2.5rem;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-padding: 5rem 0;
+  }
+}
